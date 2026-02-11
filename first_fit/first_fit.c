@@ -18,44 +18,43 @@ Node->size = Node->size | 1; Mark Node Allocated
 typedef struct Node{
     size_t size;
     struct Node *next;
+    int free;
+
 } Node;
 
 Node *head = NULL;
-Node *new_node;
 
-char *memory_request = NULL;
-
-
+/*
 void __initHeap(){
 
-    memory_request = sbrk(4096);
+    void *memory_request = sbrk(4096);
     if (memory_request == (void*)-1){
         printf("Error: sbrk failed\n");
         exit(1);
     }
 
-    new_node = (Node *)memory_request;
-    new_node->next = head;
-    head = new_node;
-
+    head = (Node *)memory_request;
+    head->size = 4096 - sizeof(Node);
+    head->next = NULL;
+    
 }
+*/
 
 void *myMalloc(size_t size){
 
-    char *node = memory_request;
-    size_t header = *(size_t *)node;
+    size = (size + 7) & ~7;
 
-    int allocated = header & 0x1;
-    size_t node_size = header & ~0x7;
+    Node *prev = NULL;
+    Node *current = head;
 
-    if (node_size == 0){return NULL;}
+    while (current) {
 
-    /*
-    while (head != NULL){
-        if (head->size >= size && )
         
+
     }
-    */
+
+
+    
 }
 
 
@@ -67,7 +66,6 @@ int main(){
 
 
     __initHeap();
-    myMalloc(sizeof(struct Node));
 
     void *after_sbrk = sbrk(0);
     printf("After init: %p\n", after_sbrk);
